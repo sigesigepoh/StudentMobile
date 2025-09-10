@@ -1,45 +1,17 @@
-import React, { useState } from 'react';
-import { View, Text, TextInput, Button, StyleSheet, Alert } from 'react-native';
+import React from 'react';
+import { View, Text, Button } from 'react-native';
 
-export default function FormScreen({ navigation }) {
-    const [student, setStudent] = useState({
-        student_id: '',
-        full_name: '',
-        course: '',
-        year_level: '',
-    });
+export default function ConfirmationScreen({ route, navigation }) {
+  const { student_id, full_name, course, year_level, date_registered } = route.params;
 
-    return (
-        <View style={styles.container}>
-            <Text>student_id</Text>
-            <TextInput
-                style={styles.input}
-                placeholder="Enter Student ID"
-                value={student.student_id}
-                onChangeText={text => setStudent({ ...student, student_id: text })}
-            />
-            <Text>full_name</Text>
-            <TextInput
-                style={styles.input}
-                placeholder="Enter Full Name"
-                value={student.full_name}
-                onChangeText={text => setStudent({ ...student, full_name: text })}
-            />
-            <Text>course</Text>
-            <TextInput
-                style={styles.input}
-                placeholder="Enter Course"
-                value={student.course}
-                onChangeText={text => setStudent({ ...student, course: text })}
-            />
-            <Text>year_level</Text>
-            <TextInput
-                style={styles.input}
-                placeholder="Enter Year Level"
-                value={student.year_level}
-                onChangeText={text => setStudent({ ...student, year_level: text })}
-            />
-            <Button title="Submit" onPress={() => navigation.navigate('Confirmation', { student })} />
-        </View>
-    );
+  return (
+    <View style={{ padding: 20 }}>
+      <Text>Student ID: {student_id}</Text>
+      <Text>Full Name: {full_name}</Text>
+      <Text>Course: {course}</Text>
+      <Text>Year Level: {year_level}</Text>
+      <Text>Date Registered: {date_registered}</Text>
+      <Button title="Go Back" onPress={() => navigation.goBack()} />
+    </View>
+  );
 }
